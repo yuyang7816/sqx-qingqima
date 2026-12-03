@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "taskId": "管理端ui升级-主题色-ff3530-qa-final",
+  "workspace": "admin",
+  "reviewedAt": "2026-08-02",
+  "recipe": "yanglao-admin-v1",
+  "brand": "#ff3530",
+  "overallVerdict": "有风险",
+  "summary": {
+    "p0": 0,
+    "p1": 4,
+    "p2": 5,
+    "total": 9,
+    "open": 9
+  },
+  "p0Summary": "无 P0：登录/Shell/图标链/primary 描边/侧栏白底/logo/collapse 结构均符合回归铁律；未发现功能破坏或整栏 Brand 侧栏。",
+  "buildStatus": {
+    "command": "npm run build",
+    "passed": false,
+    "reason": "gulp 未安装到 node_modules/.bin；npm install 因 taobao registry 证书过期失败"
+  },
+  "coverage": {
+    "staticPagesWithNfHero": 74,
+    "dynamicModulePagesPending": 9,
+    "shellLoginHome": "已改",
+    "planDocConsistent": false
+  },
+  "todos": [
+    {
+      "id": "todo-1",
+      "priority": "P1",
+      "layer": "admin",
+      "role": "developer",
+      "text": "升级 P4 动态模块 9 页（src/views/modules/sys|oss|job）套用 hero→筛→表 nf-* 共享类，script API 零改动",
+      "done": false
+    },
+    {
+      "id": "todo-2",
+      "priority": "P1",
+      "layer": "admin",
+      "role": "developer",
+      "text": "切换可用 npm registry 后 npm install && npm run build，记录构建结果",
+      "done": false
+    },
+    {
+      "id": "todo-3",
+      "priority": "P1",
+      "layer": "admin",
+      "role": "analyst",
+      "text": "同步 docs/plans/admin-ui-upgrade-plan.md §6 进度统计与 §8.4/§8.5 验收项，消除与 §5 路由表矛盾",
+      "done": false
+    },
+    {
+      "id": "todo-4",
+      "priority": "P1",
+      "layer": "admin",
+      "role": "pm",
+      "text": "与产品确认 P4 动态模块是否纳入本次最终交付范围并更新计划 §3 阶段状态",
+      "done": false
+    },
+    {
+      "id": "todo-5",
+      "priority": "P2",
+      "layer": "admin",
+      "role": "developer",
+      "text": "更新计划 §4.4 P1 Shell 子任务状态为已改（与 main-navbar/main-sidebar 实现一致）",
+      "done": false
+    },
+    {
+      "id": "todo-6",
+      "priority": "P2",
+      "layer": "admin",
+      "role": "designer",
+      "text": "tinymce EditorImage.vue 默认强调色 #1890ff 对齐 Brand 变量",
+      "done": false
+    },
+    {
+      "id": "todo-7",
+      "priority": "P2",
+      "layer": "admin",
+      "role": "designer",
+      "text": "审查 shopPublish/shopAmend/schoolMaterials 表单页区块间距，避免双 16px 叠空白观感",
+      "done": false
+    },
+    {
+      "id": "todo-8",
+      "priority": "P2",
+      "layer": "admin",
+      "role": "developer",
+      "text": "清理或标注遗留 vipPrivilege/vipPrivilege.vue（路由指向 members/vipPrivilege.vue）",
+      "done": false
+    },
+    {
+      "id": "todo-9",
+      "priority": "P2",
+      "layer": "admin",
+      "role": "tester",
+      "text": "浏览器走查：/login、collapse 图标、侧栏选中刷新、抽样 userList/orderCenter/merchantList/exchangeList/merchIncome",
+      "done": false
+    }
+  ],
+  "roleFeedback": [
+    {
+      "role": "designer",
+      "verdict": "有风险",
+      "issues": [
+        "P1：sys/oss/job 共 9 个动态模块页仍为旧 inline 筛选 + 裸表格，与已升级静态页视觉断层",
+        "P2：部分 heavyweight 表单页区块间距 16px 与列表页节奏略有差异",
+        "P2：tinymce EditorImage 默认色仍为 #1890ff"
+      ],
+      "suggestions": [
+        "P4 模块套用 nf-page-hero / nf-filter-card / nf-table-card",
+        "表单页统一审查 KPI/步骤条与下方白卡间距",
+        "tinymce 强调色改为 Brand CSS 变量"
+      ]
+    },
+    {
+      "role": "pm",
+      "verdict": "有风险",
+      "issues": [
+        "P1：静态核心业务页覆盖度高，但系统配置类动态菜单未升级，超管体验不完整",
+        "P1：计划文档 §6 进度统计未更新，不能作为交付依据",
+        "P2：任务模板 Vue3/Vite 与实测 Vue2/Webpack 不一致"
+      ],
+      "suggestions": [
+        "明确 P4 是否属本次交付并写入 known issues",
+        "同步 §5/§6/§8 验收状态",
+        "对外说明以 plan §0.1 实测栈为准"
+      ]
+    },
+    {
+      "role": "ops",
+      "verdict": "有风险",
+      "issues": [
+        "P1：用户/角色/菜单/字典/云存储/定时任务等动态模块仍为旧 UI",
+        "P2：动态模块无 hero 说明区，运营上手成本更高"
+      ],
+      "suggestions": [
+        "优先升级 modules 下 9 页",
+        "构建通过后安排运营走查：登录、home KPI、用户列表、订单、保证金"
+      ]
+    },
+    {
+      "role": "tester",
+      "verdict": "有风险",
+      "issues": [
+        "P1：npm run build 未通过，无法确认 SFC 编译完整性",
+        "P1：P4 动态路由 9 页需单独回归",
+        "P2：无浏览器截图，目测验收仍缺"
+      ],
+      "suggestions": [
+        "修复依赖后执行 npm install && npm run build",
+        "最小手工用例：login/home/userList/orderCenter + collapse + 菜单刷新",
+        "动态模块：sys/user CRUD、oss 上传、job 启停"
+      ]
+    },
+    {
+      "role": "developer",
+      "verdict": "有风险",
+      "issues": [
+        "P1：构建链断裂（gulp 缺失、npm install 证书过期）",
+        "P1：P4 模块未使用 nf-* 共享类",
+        "P2：vipPrivilege/vipPrivilege.vue 遗留未引用",
+        "P2：计划 §4.4/§6 状态滞后"
+      ],
+      "suggestions": [
+        "切换 npm registry 重装依赖并 build",
+        "P4 批量套壳复用 nf-scaffold-shell.css",
+        "更新计划文档并清理死代码"
+      ]
+    },
+    {
+      "role": "ai-engineer",
+      "verdict": "有风险",
+      "issues": [
+        "P1：计划 §6「已改 0 页」与 §5「67+ 已改」矛盾，自动化验收易误判",
+        "P2：prompt 默认 tech stack 与仓库不一致",
+        "P2：build 门禁需区分代码就绪与环境就绪"
+      ],
+      "suggestions": [
+        "计划增加机器可读进度或与路由表单数据源",
+        "prompt 默认注入 plan §0.1 实测栈",
+        "CI 文档注明 registry 与禁止 nvm use"
+      ]
+    },
+    {
+      "role": "analyst",
+      "verdict": "有风险",
+      "issues": [
+        "P1：U1–U3 若含 P4，当前实现未 100% 覆盖（9 页未改）",
+        "P2：§4.4 P1 Shell 标未改与实现已改矛盾",
+        "P2：§8.4 列表验收仍为未勾选"
+      ],
+      "suggestions": [
+        "确认 P4 纳入最终质检边界",
+        "统一 §4/§5/§6/§8 四处状态",
+        "更新验收清单勾选与证据链接"
+      ]
+    }
+  ],
+  "gateChecklist": {
+    "loginModernWithBrandSubmit": true,
+    "shellWhiteSidebarBrandLiteActive": true,
+    "logoEntryNamePreserved": true,
+    "iconCssAfterCustomTheme": true,
+    "nonLoginPrimaryTransparent": true,
+    "navbarUserPillFlexCenter": true,
+    "homeDataCenterRecipe": true,
+    "staticListPagesRecipe": true,
+    "tabsZeroMarginMostly": true,
+    "noTableCellBrandBackground": true,
+    "p4DynamicModulesUpgraded": false,
+    "npmRunBuildPassed": false
+  }
+}

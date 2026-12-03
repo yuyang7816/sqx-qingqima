@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.modules.chat.dao.ChatDao">
+
+    <insert id="insertChat" useGeneratedKeys="true" keyProperty="chatId" parameterType="com.sqx.modules.chat.entity.Chat">
+        INSERT INTO chat
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="null != userKey and '' != userKey">
+                user_key,
+            </if>
+            <if test="null != model and '' != model">
+                model,
+            </if>
+            <if test="null != prompt and '' != prompt">
+                prompt,
+            </if>
+            <if test="null != answer and '' != answer">
+                answer,
+            </if>
+            <if test="null != createTime and '' != createTime">
+                create_time,
+            </if>
+            <if test="null != userId">
+                user_id,
+            </if>
+            <if test="null != nickName and '' != nickName">
+                nick_name,
+            </if>
+            <if test="null != messageType">
+                message_type,
+            </if>
+            <if test="null != wordUrl and '' != wordUrl">
+                word_url,
+            </if>
+            <if test="null != pdfUrl and '' != pdfUrl">
+                pdf_url,
+            </if>
+            <if test="null != musicUrl and '' != musicUrl">
+                music_url,
+            </if>
+            <if test="null != good ">
+                good,
+            </if>
+            <if test="null != sort ">
+                sort,
+            </if>
+            <if test="null != audioContent and '' != audioContent">
+                audio_content,
+            </if>
+            <if test="null != userMessageType ">
+                user_message_type,
+            </if>
+            <if test="null != isEnd ">
+                is_end,
+            </if>
+            <if test="null != jpgUrl and '' != jpgUrl">
+                jpg_url,
+            </if>
+            <if test="null != isDelete ">
+                is_delete,
+            </if>
+            <if test="null != text and '' != text">
+                text,
+            </if>
+            <if test="null != sec ">
+                sec
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="null != userKey and '' != userKey">
+                #{userKey},
+            </if>
+            <if test="null != model and '' != model">
+                #{model},
+            </if>
+            <if test="null != prompt and '' != prompt">
+                #{prompt},
+            </if>
+            <if test="null != answer and '' != answer">
+                #{answer},
+            </if>
+            <if test="null != createTime and '' != createTime">
+                #{createTime},
+            </if>
+            <if test="null != userId ">
+                #{userId},
+            </if>
+            <if test="null != nickName and '' != nickName">
+                #{nickName},
+            </if>
+            <if test="null != messageType ">
+                #{messageType},
+            </if>
+            <if test="null != wordUrl and '' != wordUrl">
+                #{wordUrl},
+            </if>
+            <if test="null != pdfUrl and '' != pdfUrl">
+                #{pdfUrl},
+            </if>
+            <if test="null != musicUrl and '' != musicUrl">
+                #{musicUrl},
+            </if>
+            <if test="null != good">
+                #{good},
+            </if>
+            <if test="null != sort">
+                #{sort},
+            </if>
+            <if test="null != audioContent and '' != audioContent">
+                #{audioContent},
+            </if>
+            <if test="null != userMessageType ">
+                #{userMessageType},
+            </if>
+            <if test="null != isEnd ">
+                #{isEnd},
+            </if>
+            <if test="null != jpgUrl and '' != jpgUrl">
+                #{jpgUrl},
+            </if>
+            <if test="null != isDelete">
+                #{isDelete},
+            </if>
+            <if test="null != text and '' != text">
+                #{text},
+            </if>
+            <if test="null != sec ">
+                #{sec}
+            </if>
+        </trim>
+    </insert>
+
+</mapper>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sqx.modules.information.dao.InformationDao">
+
+    <select id="selectInformationList" resultType="com.sqx.modules.information.entity.Information">
+        select i.*,
+               (select count(*) from sign_up up where up.information_id=i.id and up.status=1 and up.user_id=#{userId}) as signUpCount
+               from information i
+        where 1=1
+        <if test="phone!=null and phone!=''">
+            and i.phone =#{phone}
+        </if>
+        <if test="status!=null and status!=-1">
+            and i.status =#{status}
+        </if>
+        <if test="classifyId!=null and classifyId!=0">
+            and i.classify_id =#{classifyId}
+        </if>
+        <if test="search!=null and search!=''">
+            and i.`name` like CONCAT('%',#{search},'%')
+        </if>
+        <if test="userId!=null">
+            and i.user_id=#{userId}
+        </if>
+        <if test="city!=null and city!=''">
+            and i.city like CONCAT('%',#{city},'%')
+        </if>
+        <if test="province!=null and province!=''">
+            and i.province like CONCAT('%',#{province},'%')
+        </if>
+        <if test="district!=null and district!=''">
+            and i.district like CONCAT('%',#{district},'%')
+        </if>
+        order by i.create_time desc
+    </select>
+
+    <select id="selectInformationById" resultType="com.sqx.modules.information.entity.Information">
+        select i.*,
+               (select count(*) from sign_up up where up.information_id=i.id and up.status=1  and up.user_id=#{userId}) as signUpCount
+               from information i
+        where i.id=#{id}
+    </select>
+
+
+
+    <select id="selectInformationListByHistory" resultType="com.sqx.modules.information.entity.Information">
+        select i.* from information i
+        where h.user_id=#{userId}
+        order by i.create_time desc
+    </select>
+
+
+    <select id="selectInformationDetails" resultType="com.sqx.modules.information.entity.Information">
+        select *,(st_distance (point (longitude,latitude),point(#{longitude},#{latitude}) ) *111195) AS distance from information where id=#{id}
+    </select>
+
+
+    <update id="updateInformationPageView">
+        update information set page_view=page_view+1 where id=#{id}
+    </update>
+
+
+    <update id="updateInformationContactNum">
+        update information set contact_num=contact_num+1 where id=#{id}
+    </update>
+
+    <select id="selectInformationByStartTime" resultType="com.sqx.modules.information.entity.SignUp">
+        select * from sign_up where information_id in (
+        select id from information where active_state=1 and date_format(start_time, '%Y-%m-%d')&lt;=date_format(#{time}, '%Y-%m-%d') ) and status=1 and is_send_msg is null
+    </select>
+
+    <select id="selectInformationByEndTimeTime" resultType="com.sqx.modules.information.entity.Information">
+        select * from information where active_state=1 and date_format(end_time, '%Y-%m-%d %H:%i:%s')>=date_format(now(), '%Y-%m-%d %H:%i:%s')
+    </select>
+
+
+</mapper>

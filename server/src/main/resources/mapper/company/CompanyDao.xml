@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sqx.modules.company.dao.CompanyDao">
+
+    <select id="selectCompanyList" resultType="com.sqx.modules.company.entity.Company">
+        select c.*,u.user_name as userName,u.phone
+        from company c
+        left join tb_user u on u.user_id=c.user_id
+        where 1=1
+        <if test="isUser!=null">
+            and u.member=1
+        </if>
+        <if test="companyProvince!=null and companyProvince!=''">
+            and c.company_province like concat('%',#{companyProvince},'%')
+        </if>
+        <if test="companyCity!=null and companyCity!=''">
+            and c.company_city like concat('%',#{companyCity},'%')
+        </if>
+        <if test="companyDistrict!=null and companyDistrict!=''">
+            and c.company_district like concat('%',#{companyDistrict},'%')
+        </if>
+        <if test="companyName!=null and companyName!=''">
+            and c.company_name like concat('%',#{companyName},'%')
+        </if>
+        <if test="companyUserName!=null and companyUserName!=''">
+            and c.company_user_name like concat('%',#{companyUserName},'%')
+        </if>
+        <if test="status!=null">
+            and c.status = #{status}
+        </if>
+        <if test="userId!=null">
+            and c.user_id = #{userId}
+        </if>
+        <if test="userName!=null and userName!=''">
+            and u.user_name like concat('%',#{userName},'%')
+        </if>
+        <if test="phone!=null">
+            and u.phone like concat('%',#{phone},'%')
+        </if>
+        <if test="companyType!=null">
+            and c.company_type = #{companyType}
+        </if>
+        <if test="companyServiceType!=null and companyServiceType!=''">
+            and c.company_service_type = #{companyServiceType}
+        </if>
+        order by c.create_time desc
+    </select>
+
+</mapper>

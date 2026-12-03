@@ -1,0 +1,13 @@
+// 站点主色 · 与 _nf-scaffold-tokens / element-ui-theme 同步
+// tips: [$--color-primary] 须与 element-ui-theme/index.js 中 import 主题色一致（element-#ff3530）
+$--color-primary: #ff3530;
+
+// Navbar
+$navbar--background-color: #ffffff;
+
+// Sidebar（白底壳层，dark 类名保留兼容）
+$sidebar--background-color-dark: #ffffff;
+$sidebar--color-text-dark: #303133;
+
+// Content
+$content--background-color: #f4f6fa;
